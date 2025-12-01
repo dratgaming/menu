@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bếp Tiệm Net - Drat Gaming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding-bottom: 60px;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1c6369;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 500;
+			color: #fff;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            padding: 12px 16px;
+            gap: 12px;
+            background-color: #fff;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-tab {
+            padding: 8px 16px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .category-tab:hover {
+            background-color: #e8e8e8;
+        }
+
+        .category-tab.active {
+            background-color: #1c6369;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background-color: #fff;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 40px 10px 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+            background-color: #f5f5f5;
+        }
+
+        .search-input:focus {
+            background-color: #fff;
+            border-color: #00796b;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            pointer-events: none;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clear-search.active {
+            display: flex;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            background-color: #e8e8e8;
+        }
+
+        /* Search Results */
+        .search-results {
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 16px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .menu-item.hidden {
+            display: none;
+        }
+
+        .category-section.hidden {
+            display: none;
+        }
+
+        .search-highlight {
+            background-color: #fff59d;
+            font-weight: 500;
+        }
+
+        /* Category Title */
+        .category-section {
+            margin-top: 16px;
+            padding: 0 16px;
+        }
+
+        .category-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-top: 16px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .menu-item {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .add-btn {
+            position: absolute;
+            right: 12px;
+            top: 140px;
+            width: 40px;
+            height: 40px;
+            background-color: #00796b;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .add-btn:hover {
+            background-color: #00695c;
+        }
+
+        .menu-info {
+            padding: 12px;
+        }
+
+        .menu-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .menu-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-current {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .price-old {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .special-icon {
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 200px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-top">
+            <div class="header-left">
+                <span class="logo"> <img src="logo.png" width = "60px"> </span>
+                <span class="header-title">Bếp Tiệm Net - Drat Gaming</span>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-category="AnVat">Ăn vặt</button>
+            <button class="category-tab" data-category="MonHQ">Món Hàn Quốc</button>
+            <button class="category-tab" data-category="My">Mỳ</button>
+            <button class="category-tab" data-category="Nui">Nui</button>
+            <button class="category-tab" data-category="Com">Cơm</button>
+			<button class="category-tab" data-category="NuocPhaChe">Nước Pha Chế</button>
+			<button class="category-tab" data-category="NuocNgot">Nước Ngọt</button>
+			<button class="category-tab" data-category="MonThem">Món Thêm</button>
+			<button class="category-tab" data-category="Khác">Khác</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Tìm kiếm món ăn...">
+                    <button class="clear-search" id="clearSearch">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Content -->
+    <div id="noResults" class="no-results">Không tìm thấy món ăn phù hợp</div>
+
+    <div class="category-section" id="AnVat">
+        <h2 class="category-title">Ăn Vặt</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/AnVat/CheeseBall.webp" alt="CheeseBall Phủ Bột Bơ Tỏi" class="menu-image">
+               
+                <div class="menu-info">
+                    <div class="menu-name">CheeseBall Phủ Bột Bơ Tỏi</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/AnVat/PhoMaiQue.webp" alt="Phô Mai Que" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Phô Mai Que</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/AnVat/LapXuong.webp" alt="Lạp Xưởng Nướng Đá" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Lạp Xưởng Nướng Đá</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/AnVat/KhoaiTayChien.webp" alt="Khoai Tây Chiên" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Khoai Tây Chiên</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/AnVat/BapXao.webp" alt="Bắp Xào" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Bắp Mỹ Xào</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/AnVat/CaVienThapCam.webp" alt="Cá Viên Chiên Thập Cẩm" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cá Viên Chiên Thập Cẩm</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/AnVat/KhoaiTayPMai.webp" alt="Khoai Tây Lắc Phô Mai" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Khoai Tây Lắc Phô Mai</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			
+			<div class="menu-item">
+                <img src="image/AnVat/DaGa.webp" alt="Da Gà Chiên Mắm Tỏi" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Da Gà Chiên Mắm Tỏi</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			
+   
+   
+   
+        </div>
+    </div>
+	
+	<div class="category-section" id="MonHQ">
+        <h2 class="category-title">Món Hàn Quốc</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/MonHQ/KimpapTrungXucXich.webp" alt="Kimpap Trứng Xúc Xích" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Kimpap Trứng Xúc Xích</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/KimpapBo.webp" alt="Kimpap Bò" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Kimpap Bò</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/KimpapGa.webp" alt="Kimpap Gà" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Kimpap Gà</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/TrungCuon.webp" alt="Trứng Cuộn Phô Mai Rong Biển" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Trứng Cuộn Phô Mai Rong Biển</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/GaChienXu.webp" alt="Gà Chiên Xù" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Gà Chiên Xù</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/GaPMai.webp" alt="Gà Lắc Phô Mai" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Gà Lắc Phô Mai</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/GaPopCorn.webp" alt="Gà Popcorn" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Gà PopCorn</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/MonHQ/GaTokCay.webp" alt="Gà Tokbokki Sốt Cay" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Gà Tokbokki Sốt Cay</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+           
+ 
+           
+        </div>
+    </div>
+	
+	<div class="category-section" id="My">
+        <h2 class="category-title">Mỳ</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/My/MienXao.webp" alt="Miến Xào JapChae Hàn Quốc" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Miến Xào JapChae Hàn Quốc</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/My/MiIndo.webp" alt="Mỳ khô Indomie Trứng" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Mỳ khô Indomie Trứng</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/My/MyY.webp" alt="Mỳ Ý Bò Bằm Xúc Xích" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Mỳ Ý Bò Bằm Xúc Xích</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/My/MyXaXiu.webp" alt="Mỳ Xào Xá Xíu" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Mỳ Xào Xá Xíu</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/My/MyBoTieuDen.webp" alt="Mỳ Xào Bò Sốt Tiêu Đen" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Mỳ Xào Bò Sốt Tiêu Đen</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+           
+ 
+           
+        </div>
+    </div>
+	
+	<div class="category-section" id="Nui">
+        <h2 class="category-title">Nui</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/Nui/NuiChienTrung.webp" alt="Nui Chiên Trứng" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Nui Chiên Trứng</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Nui/NuiXaoBo.webp" alt="Nui Xào Bò Sốt Tiêu Đen" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Nui Xào Bò Sốt Tiêu Đen</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Nui/NuiBoBam.webp" alt="Nui Sốt Bò Bằm Xúc Xích" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Nui Sốt Bò Bằm Xúc Xích</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+           
+ 
+           
+        </div>
+    </div>
+	
+	<div class="category-section" id="Com">
+        <h2 class="category-title">Cơm</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/Com/ComHQTrung.webp" alt="Cơm Trộn Hàn Quốc Trứng" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Trộn Hàn Quốc Trứng</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComHQBo.webp" alt="Cơm Trộn Hàn Quốc Bò" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Trộn Hàn Quốc Bò</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComHQGa.webp" alt="Cơm Trộn Hàn Quốc Gà" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Trộn Hàn Quốc Gà</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComBoCaiChua.webp" alt="Cơm Bò Xào Cải Chua" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Bò Xào Cải Chua</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComBoXao.webp" alt="Cơm Bò Xào" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Bò Xào</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComBoXaoOpLa.webp" alt="Cơm Bò Xào Ốp La" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Bò Xào Ốp La</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComChienDuongChau.webp" alt="Cơm Chiên Dương Châu" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Chiên Dương Châu</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComKimChi.webp" alt="Cơm Rang Kim Chi Hàn Quốc" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Rang Kim Chi Hàn Quốc</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComThitHeo.webp" alt="Cơm Thịt Heo Xào Cay" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Thịt Heo Xào Cay</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Com/ComXaXiu.webp" alt="Cơm Xá Xíu" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cơm Xá Xíu</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+           
+ 
+           
+        </div>
+    </div>
+
+	
+	<div class="category-section" id="NuocPhaChe">
+        <h2 class="category-title">Nước Pha Chế</h2>
+        <div class="menu-grid">
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/Matcha.webp" alt="Matcha Latte" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Matcha Latte</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SamDuaSua.webp" alt="Sâm Dứa Sữa" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Sâm Dứa Sữa</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="image/NuocPhaChe/CaPheDen.webp" alt="Cà Phê Đen" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Cà Phê Đen</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SuaTuoiCaPhe.webp" alt="Sữa Tươi Cà Phê" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Sữa Tươi Cà Phê</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/NauDa.webp" alt="Nâu Đá" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Sữa Tươi Cà Phê</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/Milo.webp" alt="Milo Sữa" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Milo Sữa</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/HongTra.webp" alt="Hồng Trà Tắc Sủi Bọt" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Hồng Trà Tắc Sủi Bọt</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/TraDao.webp" alt="Trà Đào" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Trà Đào</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/TraVai.webp" alt="Trà Vải" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Trà Vải</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SodaVietQuoc.webp" alt="Soda Việt Quốc" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Soda Việt Quốc</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SodaVai.webp" alt="Soda Vải" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Soda Vải</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SodaDau.webp" alt="Soda Dâu" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Soda Dâu</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SodaDao.webp" alt="Soda Đào" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Soda Đào</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocPhaChe/SodaChanhDay.webp" alt="Soda Chanh Dây" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Soda Chanh Dây</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+           
+ 
+           
+        </div>
+    </div>
+
+	<div class="category-section" id="NuocNgot">
+        <h2 class="category-title">Nước Ngọt</h2>
+        <div class="menu-grid">
+			<div class="menu-item">
+                <img src="image/NuocNgot/Coca.jpg" alt="Coca Cola" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Coca Cola</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/pepsi.jpg" alt="Pepsi Vị Chanh 0 Calo" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Pepsi Vị Chanh 0 Calo</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/7Up.jpg" alt="7Up Vị Chanh" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">7Up Vị Chanh</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/StingDau.png" alt="Sting Dâu" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Sting Dâu</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/StingVang.jpg" alt="Sting Vàng" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Sting Vàng</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/Redbull.png" alt="Redbull" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Redbull</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/0do.jpg" alt="Trà Xanh 0 Độ" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Trà Xanh 0 Độ</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/C2.png" alt="Trà Xanh C2" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Trà Xanh C2</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/Olong.jpg" alt="Trà Olong Tea Plus" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Trà Olong Tea Plus</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/Cam.jpg" alt="Twister Cam" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Twister Cam</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/WarDau.jpg" alt="Warrio Dâu" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Warrio Dâu</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/WarNho.jpg" alt="Warrio Nho" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Warrio Nho</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/NuocNgot/Suoi.png" alt="Nước Suối" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Nước Suối</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+		</div>
+	<div>
+	
+	<div class="category-section" id="MonThem">
+        <h2 class="category-title">Món Thêm</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="image/Them/MiThem.jpg" alt="Mì, Nui, Cơm, Tok Thêm" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Mì, Nui, Cơm, Tok Thêm</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Nui/NuiXaoBo.webp" alt="Nui Xào Bò Sốt Tiêu Đen" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Nui Xào Bò Sốt Tiêu Đen</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+			<div class="menu-item">
+                <img src="image/Nui/NuiBoBam.webp" alt="Nui Sốt Bò Bằm Xúc Xích" class="menu-image">
+                <button class="add-btn">+</button>
+                <div class="menu-info">
+                    <div class="menu-name">Nui Sốt Bò Bằm Xúc Xích</div>
+                    <div class="menu-price">
+                        <span class="price-current">28.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+           
+ 
+           
+        </div>
+    </div>
+
+
+	
+
+    
+
+
+    <script>
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const sections = document.querySelectorAll('.category-section');
+        const categoryTabsContainer = document.getElementById('categoryTabs');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const noResults = document.getElementById('noResults');
+        const menuItems = document.querySelectorAll('.menu-item');
+        let isScrollingFromClick = false;
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            // Show/hide clear button
+            if (searchTerm) {
+                clearSearch.classList.add('active');
+            } else {
+                clearSearch.classList.remove('active');
+            }
+
+            // Filter menu items
+            let hasResults = false;
+
+            sections.forEach(section => {
+                const itemsInSection = section.querySelectorAll('.menu-item');
+                let sectionHasVisibleItems = false;
+
+                itemsInSection.forEach(item => {
+                    const itemName = item.querySelector('.menu-name').textContent.toLowerCase();
+                    const originalName = item.querySelector('.menu-name').textContent;
+                    
+                    if (searchTerm === '' || itemName.includes(searchTerm)) {
+                        item.classList.remove('hidden');
+                        sectionHasVisibleItems = true;
+                        hasResults = true;
+
+                        // Highlight search term
+                        if (searchTerm !== '') {
+                            const nameElement = item.querySelector('.menu-name');
+                            const regex = new RegExp(`(${searchTerm})`, 'gi');
+                            nameElement.innerHTML = originalName.replace(regex, '<span class="search-highlight">$1</span>');
+                        } else {
+                            item.querySelector('.menu-name').textContent = originalName;
+                        }
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+
+                // Hide/show section based on if it has visible items
+                if (sectionHasVisibleItems) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            // Show/hide no results message
+            if (searchTerm && !hasResults) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        });
+
+        // Clear search
+        clearSearch.addEventListener('click', function() {
+            searchInput.value = '';
+            clearSearch.classList.remove('active');
+            
+            // Reset all items
+            menuItems.forEach(item => {
+                item.classList.remove('hidden');
+                const nameElement = item.querySelector('.menu-name');
+                nameElement.textContent = nameElement.textContent;
+            });
+
+            sections.forEach(section => {
+                section.classList.remove('hidden');
+            });
+
+            noResults.style.display = 'none';
+            searchInput.focus();
+        });
+
+        // Click to select category and scroll
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const categoryId = this.getAttribute('data-category');
+                
+                isScrollingFromClick = true;
+                
+                // Update active state
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Scroll active tab into view (only horizontally in the tabs container)
+                const tabContainer = categoryTabsContainer;
+                const tabRect = this.getBoundingClientRect();
+                const containerRect = tabContainer.getBoundingClientRect();
+                const scrollLeft = tabContainer.scrollLeft + tabRect.left - containerRect.left - (containerRect.width / 2) + (tabRect.width / 2);
+                
+                tabContainer.scrollTo({
+                    left: scrollLeft,
+                    behavior: 'smooth'
+                });
+                
+                // Scroll to category section
+                const targetSection = document.getElementById(categoryId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+                
+                setTimeout(() => {
+                    isScrollingFromClick = false;
+                }, 1000);
+            });
+        });
+
+        // Scroll spy - highlight current section
+        function highlightCurrentSection() {
+            if (isScrollingFromClick) return;
+            
+            const scrollPosition = window.scrollY + 250;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    categoryTabs.forEach(tab => {
+                        if (tab.getAttribute('data-category') === sectionId) {
+                            const wasActive = tab.classList.contains('active');
+                            
+                            categoryTabs.forEach(t => t.classList.remove('active'));
+                            tab.classList.add('active');
+                            
+                            // Auto scroll tab into view (only if it wasn't already active)
+                            if (!wasActive) {
+                                const tabContainer = categoryTabsContainer;
+                                const tabRect = tab.getBoundingClientRect();
+                                const containerRect = tabContainer.getBoundingClientRect();
+                                const scrollLeft = tabContainer.scrollLeft + tabRect.left - containerRect.left - (containerRect.width / 2) + (tabRect.width / 2);
+                                
+                                tabContainer.scrollTo({
+                                    left: scrollLeft,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        // Listen to scroll event with throttle
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(highlightCurrentSection, 100);
+        });
+
+        // Add button functionality
+        const addBtns = document.querySelectorAll('.add-btn');
+        addBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const itemName = this.parentElement.querySelector('.menu-name').textContent;
+                alert('Đã thêm "' + itemName + '" vào giỏ hàng!');
+            });
+        });
+    </script>
+</body>
+</html>
